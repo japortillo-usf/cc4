@@ -5,3 +5,13 @@ const products = [
   { name: "Paper Towels", category: "household",   price: 10,  inventory: 15 },
   { name: "Book",         category: "other",       price: 5,   inventory: 10 },
 ];
+
+for (const p of products) {
+  switch (p.category) {
+    case "electronics": p.priceAfterCategory = p.price * 0.80; break;
+    case "apparel":     p.priceAfterCategory = p.price * 0.85; break;
+    case "groceries":
+    case "household":   p.priceAfterCategory = p.price * 0.90; break;
+    default:            p.priceAfterCategory = p.price;
+  }
+}
