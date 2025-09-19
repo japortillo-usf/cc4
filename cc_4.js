@@ -46,3 +46,24 @@ const customers = [
     ],
   },
 ];
+
+for (let i = 0; i < customers.length; i++) {
+  const c = customers[i];
+  let baseTotal = 0;
+
+  for (const item of c.cart) {
+    const prod = products.find(p => p.name === item.name);
+    if (!prod) continue;
+    baseTotal += (prod.priceAfterCategory || prod.price) * item.qty;
+  }
+
+  const finalTotal = Number((baseTotal * (1 - extraRateFor(c.customerType))).toFixed(2));
+
+  for (const item of c.cart) {
+    const prod = products.find(p => p.name === item.name);
+    if (!prod) continue;
+    prod.inventory = Math.max(0, prod.inventory - item.qty);
+  }
+
+  console.log(`Customer ${i + 1} (${c.customerType}) total: $${finalTotal}`);
+}
