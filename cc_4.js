@@ -67,3 +67,15 @@ for (let i = 0; i < customers.length; i++) {
 
   console.log(`Customer ${i + 1} (${c.customerType}) total: $${finalTotal}`);
 }
+
+const oneProduct = products[0];
+for (const key in oneProduct) {
+  console.log(`${key}: ${oneProduct[key]}`);
+}
+
+for (const prod of products) {
+  for (const [key, value] of Object.entries(prod)) {
+    console.log(`${key}: ${value}`);
+  }
+  console.log("----");
+}
