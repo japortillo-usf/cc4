@@ -22,3 +22,27 @@ function extraRateFor(type) {
   if (type === "military") return 0.10;
   return 0;
 }
+
+const customers = [
+  {
+    customerType: "student",
+    cart: [
+      { name: "Laptop", qty: 1 },
+      { name: "Book",   qty: 2 },
+    ],
+  },
+  {
+    customerType: "senior",
+    cart: [
+      { name: "Mangos (lb)",  qty: 4 },
+      { name: "Paper Towels", qty: 1 },
+    ],
+  },
+  {
+    customerType: "regular",
+    cart: [
+      { name: "T-Shirt", qty: 3 },
+      { name: "Book",    qty: 1 },
+    ],
+  },
+];
