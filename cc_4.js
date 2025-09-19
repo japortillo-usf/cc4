@@ -15,3 +15,10 @@ for (const p of products) {
     default:            p.priceAfterCategory = p.price;
   }
 }
+
+function extraRateFor(type) {
+  if (type === "student")  return 0.05;
+  if (type === "senior")   return 0.07;
+  if (type === "military") return 0.10;
+  return 0;
+}
